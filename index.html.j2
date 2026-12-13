@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кот на смене</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: #f6f1df; color: #172f29; font: 18px system-ui }
+    main { width: min(90%, 640px); text-align: center; padding: 3rem 0 }
+    svg { width: 56%; display: block; margin: auto }
+    h1 { font-size: clamp(2rem,7vw,4rem); letter-spacing: -.055em; margin: .25em 0 }
+    p { margin: 0 0 2em }
+    footer { display: flex; justify-content: space-between; gap: 1em; flex-wrap: wrap; border-top: 1px solid; padding-top: 1em; font: 14px monospace }
+  </style>
+</head>
+<body>
+  <main>
+    <svg viewBox="0 0 300 230" role="img" aria-label="Рыжий кот с закрытыми глазами">
+      <circle cx="150" cy="114" r="110" fill="#c6dfbd"/>
+      <path d="M56 157 62 38 116 82Q150 74 184 82L238 38 244 157Q244 219 150 219T56 157" fill="#ef803d"/>
+      <path d="M97 146q14 15 28 0m50 0q14 15 28 0M150 167q-12 20-23 5m23-5q12 20 23 5M77 164l-56-8m57 21-52 10m197-23 56-8m-57 21 52 10" fill="none" stroke="#172f29" stroke-width="5" stroke-linecap="round"/>
+      <path d="M139 156h22l-11 13z" fill="#172f29"/>
+    </svg>
+    <h1>Кот на смене</h1>
+    <p>Nginx работает. Можно немного поспать.</p>
+    <footer><span>{{ ansible_facts['hostname'] }}</span><span>{{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }}</span><span>{{ inventory_hostname }}</span></footer>
+  </main>
+</body>
+</html>
