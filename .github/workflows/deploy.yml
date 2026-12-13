@@ -18,4 +18,4 @@ jobs:
       - name: Push to Dokku
         run: |
           GIT_SSH_COMMAND="ssh -i ~/.ssh/dokku_deploy -o StrictHostKeyChecking=accept-new" \
-          git push dokku@localhost:demo-app HEAD:refs/heads/master
+          git push dokku@localhost:demo-app-hw1 HEAD:refs/heads/master
