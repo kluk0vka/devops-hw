@@ -1,0 +1,4 @@
+replicas: 2
+image: postgrest/postgrest:v14.1
+database: cats-db
+nodePort: 30080
