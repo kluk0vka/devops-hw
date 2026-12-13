@@ -1,0 +1,43 @@
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: cats-store
+spec:
+  retentionPolicy: "7d"
+  configuration:
+    destinationPath: s3://backups/cats
+    endpointURL: http://minio:9000
+    s3Credentials:
+      accessKeyId: {name: storage-auth, key: MINIO_ROOT_USER}
+      secretAccessKey: {name: storage-auth, key: MINIO_ROOT_PASSWORD}
+    wal:
+      compression: gzip
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: cats-db
+spec:
+  instances: 2
+  imageName: ghcr.io/cloudnative-pg/postgresql:17
+  storage:
+    size: 2Gi
+  affinity:
+    enablePodAntiAffinity: true
+    podAntiAffinityType: required
+  bootstrap:
+    initdb:
+      database: app
+      owner: app
+      postInitApplicationSQL:
+        - CREATE ROLE visitor NOLOGIN
+        - GRANT visitor TO app
+        - CREATE TABLE cats (id serial PRIMARY KEY, name text NOT NULL)
+        - INSERT INTO cats (name) VALUES ('Luna'), ('Peach'), ('Mint')
+        - GRANT USAGE ON SCHEMA public TO visitor
+        - GRANT SELECT ON cats TO visitor
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: cats-store
