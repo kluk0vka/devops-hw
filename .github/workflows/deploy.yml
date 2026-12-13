@@ -1,0 +1,21 @@
+name: dokku demo
+
+on:
+  push:
+    branches: [devops-hw1]
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, dokku-hw1]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Push to Dokku
+        run: |
+          GIT_SSH_COMMAND="ssh -i ~/.ssh/dokku_deploy -o StrictHostKeyChecking=accept-new" \
+          git push dokku@localhost:demo-app HEAD:refs/heads/master
